@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Guru — Elite Fitness Guide, Nutrition & Workout System</title>
+    <meta name="description" content="AI-guided progressive workout planner, real-time hydration & calorie tracking, exercise biomechanics library with GIF animations, and MySQL backed database.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ================= HEADER & NAVIGATION ================= -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo" data-nav="home">
+                <span class="logo-icon">FG</span>
+                <span>FIT<strong>GURU</strong></span>
+            </a>
+
+            <nav class="nav">
+                <a href="#home" class="nav-link active" data-nav="home">
+                    <span class="nav-icon">🏠</span> Home
+                </a>
+                <a href="#planner" class="nav-link" data-nav="planner">
+                    <span class="nav-icon">📅</span> 7-Day Routine
+                </a>
+                <a href="#nutrition" class="nav-link" data-nav="nutrition">
+                    <span class="nav-icon">🥗</span> Nutrition & Water
+                </a>
+                <a href="#exercises" class="nav-link" data-nav="exercises">
+                    <span class="nav-icon">🏋️</span> Exercise Guide
+                </a>
+                <a href="#reviews" class="nav-link" data-nav="reviews">
+                    <span class="nav-icon">⭐</span> Community
+                </a>
+                <a href="#about" class="nav-link" data-nav="about">
+                    <span class="nav-icon">ℹ️</span> About Us
+                </a>
+                <a href="#dashboard" class="nav-link" id="navDashboardLink" data-nav="dashboard" style="display:none;">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="btn btn-google" id="googleSignIn" data-nav="signin">
+                    <span>🔑</span> Sign In
+                </button>
+
+                <div class="user-chip" id="userChip" style="display: none;">
+                    <span class="user-avatar-mini" id="userAvatarSmall">A</span>
+                    <span class="user-name" id="userName">Athlete</span>
+                    <button type="button" class="user-signout" id="googleSignOut" title="Sign Out">✕</button>
+                </div>
+
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Color Theme">
+                    🌓
+                </button>
+
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Mobile Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#home" class="mobile-link active" data-nav="home">🏠 Home</a>
+            <a href="#planner" class="mobile-link" data-nav="planner">📅 7-Day Routine Planner</a>
+            <a href="#nutrition" class="mobile-link" data-nav="nutrition">🥗 Nutrition & Hydration</a>
+            <a href="#exercises" class="mobile-link" data-nav="exercises">🏋️ Exercise Library & Form</a>
+            <a href="#reviews" class="mobile-link" data-nav="reviews">⭐ Community Reviews</a>
+            <a href="#about" class="mobile-link" data-nav="about">ℹ️ About Us & FAQ</a>
+            <a href="#signin" class="mobile-link" id="mobileSignInLink" data-nav="signin">🔑 Sign In / Choose Account</a>
+            <a href="#dashboard" class="mobile-link" id="mobileDashboardLink" data-nav="dashboard" style="display:none;">📊 Athlete Dashboard</a>
+        </div>
+    </header>
+
+    <!-- ================= PAGE 1: HOME ================= -->
+    <main class="page-view active" id="page-home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow">⚡ Powered by MySQL & Modern Sports Science</span>
+                    <h1>Sculpt Your Body. Master Form. <span>Elevate Life.</span></h1>
+                    <p>
+                        Fit Guru is your full-spectrum fitness blueprint: customized 7-day workout routines, real-time calorie & hydration analytics, biomechanical exercise demonstrations with Do's & Don'ts, and cloud MySQL database persistence.
+                    </p>
+                    <div class="hero-buttons">
+                        <button type="button" class="btn btn-primary" data-nav="planner">
+                            Build My 7-Day Routine &rarr;
+                        </button>
+                        <button type="button" class="btn btn-outline" data-nav="exercises">
+                            Explore Exercise Guide 🏋️
+                        </button>
+                        <button type="button" class="btn btn-secondary" data-nav="signin">
+                            Demo Accounts 🔑
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-card-preview">
+                    <div class="quick-metric-card">
+                        <div class="metric-header">
+                            <span class="badge badge-primary">LIVE STATS</span>
+                            <span class="time-stamp">SYNCED WITH MYSQL</span>
+                        </div>
+                        <h3>Daily Protocol Pulse</h3>
+                        <div class="pulse-stats">
+                            <div class="pulse-item">
+                                <span class="pulse-num">18+</span>
+                                <span class="pulse-label">Exercises</span>
+                            </div>
+                            <div class="pulse-item">
+                                <span class="pulse-num">3</span>
+                                <span class="pulse-label">Tier Splits</span>
+                            </div>
+                            <div class="pulse-item">
+                                <span class="pulse-num">100%</span>
+                                <span class="pulse-label">Science-Based</span>
+                            </div>
+                        </div>
+                        <div class="daily-quote-box">
+                            <p class="quote-text" id="dailyQuoteText">
+                                "Discipline is choosing between what you want now and what you want most." — Abraham Lincoln
+                            </p>
+                            <button type="button" class="btn-text" id="newQuoteBtn">🔄 New Motivation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Banner -->
+        <section class="stats-banner">
+            <div class="container stats-grid">
+                <div>
+                    <span class="stat-number">3,500+</span>
+                    <span class="stat-desc">Athletes Transformed</span>
+                </div>
+                <div>
+                    <span class="stat-number">100%</span>
+                    <span class="stat-desc">Relational MySQL Schema</span>
+                </div>
+                <div>
+                    <span class="stat-number">4.9 / 5</span>
+                    <span class="stat-desc">Community Athlete Rating</span>
+                </div>
+                <div>
+                    <span class="stat-number">6 Plans</span>
+                    <span class="stat-desc">Macro Nutrition Templates</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Grid -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>COMPLETE SYSTEM CAPABILITIES</span>
+                    <h2>Engineered for Peak Athletic Performance</h2>
+                    <p>Every tool you need to transform your physique, track progressive overload, and nourish your metabolic system.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card" data-nav="planner">
+                        <span class="feature-tag">CUSTOM ROUTINES</span>
+                        <div class="feature-icon">📅</div>
+                        <h3>7-Day Weekly Planner</h3>
+                        <p>Generate Beginner, Intermediate, or Advanced splits with automated rest days, sets, reps, and built-in rest intervals.</p>
+                        <span class="card-link">View Planner &rarr;</span>
+                    </div>
+
+                    <div class="feature-card" data-nav="nutrition">
+                        <span class="feature-tag">HYDRATION DYNAMICS</span>
+                        <div class="feature-icon">💧</div>
+                        <h3>Interactive Water Tracker</h3>
+                        <p>Visual animated fluid level bottle tracker with single-click logging (+250ml, +500ml) tailored to your exact bodyweight.</p>
+                        <span class="card-link">Track Water &rarr;</span>
+                    </div>
+
+                    <div class="feature-card" data-nav="nutrition">
+                        <span class="feature-tag">ENERGY BALANCE</span>
+                        <div class="feature-icon">🥗</div>
+                        <h3>Macro & Calorie Logger</h3>
+                        <p>Accurate Mifflin-St Jeor BMR & TDEE calculation, protein targets, and quick meal logging with instant progress rings.</p>
+                        <span class="card-link">Log Nutrition &rarr;</span>
+                    </div>
+
+                    <div class="feature-card" data-nav="exercises">
+                        <span class="feature-tag">FORM PERFECTION</span>
+                        <div class="feature-icon">🏋️</div>
+                        <h3>GIF Exercise Demonstrations</h3>
+                        <p>High-definition movement tutorials with step-by-step Do's and common injury-causing Don'ts to prevent shoulder & back issues.</p>
+                        <span class="card-link">Explore Guide &rarr;</span>
+                    </div>
+
+                    <div class="feature-card" data-nav="nutrition">
+                        <span class="feature-tag">MEAL BLUEPRINTS</span>
+                        <div class="feature-icon">🍳</div>
+                        <h3>Suggested Diet Blueprints</h3>
+                        <p>Tailored meal plans for Balanced, High-Protein, Fat-Loss Shred, Vegetarian, Plant-Based Vegan, and Ketogenic nutrition.</p>
+                        <span class="card-link">View Diet Plans &rarr;</span>
+                    </div>
+
+                    <div class="feature-card" data-nav="dashboard">
+                        <span class="feature-tag">BIOMETRICS</span>
+                        <div class="feature-icon">📊</div>
+                        <h3>Athlete Dashboard</h3>
+                        <p>Consolidated overview of current bodyweight logs, BMI healthy ranges, today's workout completion, and account stats.</p>
+                        <span class="card-link">Open Dashboard &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Inline BMI Tool -->
+        <section class="section dark-section">
+            <div class="container">
+                <div class="quick-bmi-wrapper">
+                    <div>
+                        <span class="eyebrow">INSTANT METABOLIC CHECK</span>
+                        <h2>Calculate Your Body Mass Index (BMI)</h2>
+                        <p style="color:var(--text-muted); margin-top:8px;">
+                            Enter your weight and height below to determine your classification and healthy weight envelope before creating your full workout schedule.
+                        </p>
+                        <div class="bmi-form-inline">
+                            <div class="inline-input-group">
+                                <label for="homeWeight">Weight (kg)</label>
+                                <input type="number" id="homeWeight" placeholder="e.g. 74" min="30" max="300" step="0.5">
+                            </div>
+                            <div class="inline-input-group">
+                                <label for="homeHeight">Height (cm)</label>
+                                <input type="number" id="homeHeight" placeholder="e.g. 178" min="100" max="250">
+                            </div>
+                            <button type="button" class="btn btn-primary" id="homeBmiBtn">
+                                Calculate BMI
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="homeBmiResult">
+                        <div class="empty-state-mini">
+                            <div class="empty-icon-mini">⚖️</div>
+                            <h4>Your BMI result will appear here</h4>
+                            <p style="font-size:12px; color:var(--text-muted);">Enter weight and height above to see your category & ideal range.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Review Preview -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>TESTIMONIALS & RESULTS</span>
+                    <h2>Trusted by Athletes Worldwide</h2>
+                    <p>Real stories from verified trainees who built discipline and transformed their health.</p>
+                </div>
+
+                <div class="review-preview-grid" id="homeReviewsPreview">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="center-btn-wrap">
+                    <button type="button" class="btn btn-outline" data-nav="reviews">
+                        Read All Community Reviews & Post Feedback &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 2: PROFILE & WEEKLY PLANNER ================= -->
+    <main class="page-view" id="page-planner">
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>STEP 1: ATHLETE PARAMETERS & RECOVERY</span>
+                    <h2>Personalized 7-Day Workout Routine</h2>
+                    <p>Fill out your biometrics below to automatically compute your BMR, TDEE, optimal hydration, and tailored training split.</p>
+                </div>
+
+                <div class="profile-layout">
+                    <!-- Form -->
+                    <div class="card">
+                        <div class="card-title-row">
+                            <h3>Athlete Biometric Profile</h3>
+                            <span class="badge badge-accent">SCIENCE-BACKED</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" placeholder="Alex Vance" value="Alex Vance">
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age (Years)</label>
+                                <input type="number" id="age" placeholder="26" value="26" min="14" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Biological Sex</label>
+                                <select id="gender">
+                                    <option value="male" selected>Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Bodyweight (kg)</label>
+                                <input type="number" id="weight" placeholder="74.0" value="74.0" min="30" max="300" step="0.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" placeholder="178" value="178" min="100" max="250">
+                            </div>
+                            <div class="form-group">
+                                <label for="goal">Primary Objective</label>
+                                <select id="goal">
+                                    <option value="muscle" selected>Hypertrophy & Muscle Gain (+350 kcal)</option>
+                                    <option value="lose">Fat Loss & Conditioning (-500 kcal)</option>
+                                    <option value="maintain">Maintenance & Muscle Tone (TDEE)</option>
+                                    <option value="gain">Strength & Mass Surplus (+400 kcal)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="level">Training Experience Level</label>
+                                <select id="level">
+                                    <option value="beginner">Beginner (0 - 6 months) • Full Body 3x</option>
+                                    <option value="intermediate" selected>Intermediate (6m - 2 yrs) • Upper/Lower PPL</option>
+                                    <option value="advanced">Advanced (2+ years) • High Volume Power</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="activity">Daily Activity Multiplier</label>
+                                <select id="activity">
+                                    <option value="1.2">Sedentary (Desk job, minimal activity)</option>
+                                    <option value="1.375">Lightly Active (Light exercise 1-3 days/wk)</option>
+                                    <option value="1.55" selected>Moderately Active (Moderate workouts 3-5 days/wk)</option>
+                                    <option value="1.725">Very Active (Hard workouts 6-7 days/wk)</option>
+                                    <option value="1.9">Extremely Active (Athlete / physical labor)</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="button" class="btn btn-primary full-btn" id="calculateProfile">
+                                    ⚡ Calculate Blueprint & Regenerate 7-Day Routine
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Metrics -->
+                    <div class="card profile-result" id="profileResult">
+                        <div class="empty-state">
+                            <div class="empty-icon">📊</div>
+                            <h3>Calculated Metabolic Metrics</h3>
+                            <p style="color:var(--text-muted); font-size:14px; margin-top:6px;">
+                                Click "Calculate Blueprint" to see your BMI, basal metabolic burn rate (BMR), total daily energy expenditure (TDEE), and daily water targets.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7-Day Routine Display -->
+                <div class="weekly-planner-section">
+                    <div class="planner-header">
+                        <div>
+                            <span class="eyebrow" id="plannerSplitTitle">Intermediate Plan: Upper / Lower / PPL Hypertrophy Split</span>
+                            <h2>Interactive Weekly Training Calendar</h2>
+                        </div>
+                        <div class="planner-rest-control">
+                            <label for="restDay">Designated Rest Day:</label>
+                            <select id="restDay">
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday" selected>Sunday</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Day Buttons -->
+                    <div class="day-buttons">
+                        <button type="button" class="day-btn active" data-day="Monday">
+                            <span class="day-abbr">Mon</span>
+                            <span class="day-status-dot"></span>
+                        </button>
+                        <button type="button" class="day-btn" data-day="Tuesday">
+                            <span class="day-abbr">Tue</span>
+                            <span class="day-status-dot"></span>
+                        </button>
+                        <button type="button" class="day-btn" data-day="Wednesday">
+                            <span class="day-abbr">Wed</span>
+                            <span class="day-status-dot"></span>
+                        </button>
+                        <button type="button" class="day-btn" data-day="Thursday">
+                            <span class="day-abbr">Thu</span>
+                            <span class="day-status-dot"></span>
+                        </button>
+                        <button type="button" class="day-btn" data-day="Friday">
+                            <span class="day-abbr">Fri</span>
+                            <span class="day-status-dot"></span>
+                        </button>
+                        <button type="button" class="day-btn" data-day="Saturday">
+                            <span class="day-abbr">Sat</span>
+                            <span class="day-status-dot"></span>
+                        </button>
+                        <button type="button" class="day-btn" data-day="Sunday">
+                            <span class="day-abbr">Sun</span>
+                            <span class="day-status-dot"></span>
+                        </button>
+                    </div>
+
+                    <!-- Day Summary Bar -->
+                    <div class="day-summary-bar">
+                        <div class="day-summary-info">
+                            <h4 id="selectedDayTitle">Monday: Push Day: Chest, Shoulders & Triceps</h4>
+                            <p id="selectedDayMeta" style="font-size:12px; color:var(--text-muted);">5 Exercises • ~55 mins • 420-500 kcal</p>
+                        </div>
+                        <div class="day-completion-badge" id="dayCompletedCount">
+                            0 / 5 Completed
+                        </div>
+                    </div>
+
+                    <!-- Workouts Grid -->
+                    <div class="workout-grid" id="workoutDisplay">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Rest Timer & Controls -->
+                    <div class="planner-footer-tools">
+                        <div class="timer-card">
+                            <div class="timer-info">
+                                <div>
+                                    <span style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Inter-Set Rest Timer</span>
+                                    <h3 id="timerDisplay">01:00</h3>
+                                </div>
+                                <div class="timer-presets">
+                                    <button type="button" class="preset-btn" data-sec="30">30s</button>
+                                    <button type="button" class="preset-btn active" data-sec="60">60s</button>
+                                    <button type="button" class="preset-btn" data-sec="90">90s</button>
+                                    <button type="button" class="preset-btn" data-sec="120">120s</button>
+                                </div>
+                            </div>
+                            <div class="timer-buttons">
+                                <button type="button" class="btn btn-primary btn-sm" id="startTimer">▶ Start Rest</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="pauseTimer">⏸ Pause</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="resetTimer">↺ Reset</button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons-group">
+                            <button type="button" class="btn btn-outline" id="resetWeekCompletionsBtn">
+                                🔄 Clear All Checkmarks for New Week
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="printPlannerBtn">
+                                🖨️ Print / Save Routine as PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 3: NUTRITION & HYDRATION ================= -->
+    <main class="page-view" id="page-nutrition">
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>FUEL YOUR PHYSIQUE</span>
+                    <h2>Nutrition, Calorie & Hydration Suite</h2>
+                    <p>Track macronutrient distributions, log meals with real-time progress bars, and monitor water hydration.</p>
+                </div>
+
+                <div class="nutrition-dual-grid">
+                    <!-- Calorie Tracker -->
+                    <div class="card">
+                        <div class="card-title-row">
+                            <h3>Daily Calorie & Meal Logger</h3>
+                            <span class="badge badge-primary" id="nutritionTargetCalBadge">TARGET: <span id="nutritionTargetCal">2,200</span> KCAL</span>
+                        </div>
+
+                        <div class="calorie-summary-ring-box">
+                            <div class="calorie-metric main-consumed">
+                                <span class="cal-label">CONSUMED TODAY</span>
+                                <strong id="nutritionConsumedCal">0</strong>
+                                <span class="metric-tile-desc">kcal logged</span>
+                            </div>
+                            <div class="calorie-metric">
+                                <span class="cal-label">REMAINING BUDGET</span>
+                                <strong id="nutritionRemainingCal">2,200</strong>
+                                <span class="metric-tile-desc">kcal available</span>
+                            </div>
+                            <div class="calorie-metric">
+                                <span class="cal-label">PROTEIN TARGET</span>
+                                <strong id="proteinDisplay">0g / 138g</strong>
+                                <span class="metric-tile-desc">muscle synthesis</span>
+                            </div>
+                        </div>
+
+                        <div class="calorie-bar-wrap">
+                            <div class="cal-fill" id="calorieProgressBar" style="width: 0%;"></div>
+                        </div>
+
+                        <div style="margin-bottom:14px;">
+                            <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">
+                                <span>PROTEIN CONSUMPTION</span>
+                                <span>25% OF TOTAL ENERGY</span>
+                            </div>
+                            <div class="macro-mini-bar">
+                                <div class="macro-fill" id="proteinBar" style="background:#ef4444; width:0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Food Chips -->
+                        <div class="quick-food-section">
+                            <span class="form-label-mini">⚡ Quick Add Common Fitness Foods:</span>
+                            <div class="food-chips-wrap">
+                                <button type="button" class="food-chip" data-name="Whey Protein Shake" data-cal="140" data-p="25">+ Whey Shake (140 kcal • 25g P)</button>
+                                <button type="button" class="food-chip" data-name="2 Boiled Eggs" data-cal="155" data-p="13">+ 2 Eggs (155 kcal • 13g P)</button>
+                                <button type="button" class="food-chip" data-name="Grilled Chicken Breast (150g)" data-cal="250" data-p="45">+ Chicken Breast (250 kcal • 45g P)</button>
+                                <button type="button" class="food-chip" data-name="1 Medium Banana" data-cal="105" data-p="1">+ Banana (105 kcal)</button>
+                                <button type="button" class="food-chip" data-name="1 Cup Cooked Brown Rice" data-cal="215" data-p="5">+ Brown Rice (215 kcal)</button>
+                                <button type="button" class="food-chip" data-name="Greek Yogurt (200g)" data-cal="130" data-p="20">+ Greek Yogurt (130 kcal • 20g P)</button>
+                            </div>
+                        </div>
+
+                        <!-- Add Custom Meal Form -->
+                        <form class="add-meal-form" id="addCalorieForm">
+                            <div class="meal-form-row">
+                                <select id="mealTypeSelect">
+                                    <option value="Breakfast">Breakfast</option>
+                                    <option value="Lunch" selected>Lunch</option>
+                                    <option value="Dinner">Dinner</option>
+                                    <option value="Snack">Snack</option>
+                                    <option value="Pre-Workout">Pre-Workout</option>
+                                    <option value="Post-Workout">Post-Workout</option>
+                                </select>
+                                <input type="text" id="foodNameInput" placeholder="Food item name..." required>
+                                <input type="number" id="foodCalInput" placeholder="Calories" min="1" max="5000" required>
+                                <input type="number" id="foodProteinInput" placeholder="Protein (g)" min="0" max="300">
+                                <button type="submit" class="btn btn-primary btn-sm">+ Log Meal</button>
+                            </div>
+                        </form>
+
+                        <!-- Logged Meals List -->
+                        <div class="logged-meals-box">
+                            <div class="meals-header">
+                                <span style="font-size:12px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">
+                                    Today's Meals (<span id="loggedMealsCount">0</span>)
+                                </span>
+                                <button type="button" class="btn-text danger-text" id="clearMealsBtn" style="font-size:12px;">Clear All Meals</button>
+                            </div>
+                            <div class="logged-meals-list" id="loggedMealsList">
+                                <p class="muted empty-note">No meals logged yet today. Click a quick item or type above!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Tracker -->
+                    <div class="card">
+                        <div class="card-title-row">
+                            <h3>Hydration Tracker</h3>
+                            <span class="badge badge-water">GOAL: <span id="waterTargetNumber">3,000</span> ML</span>
+                        </div>
+
+                        <div class="water-visual-container">
+                            <div class="water-bottle-graphic">
+                                <div class="water-bottle-neck"></div>
+                                <div class="water-bottle-body">
+                                    <div class="water-liquid-level" id="waterLiquidLevel" style="height: 0%;">
+                                        <div class="water-percent-overlay" id="waterPercentageText">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="flex:1;">
+                                <span class="cal-label">INTAKE TODAY</span>
+                                <div class="water-total-display">
+                                    <span id="waterNumber">0</span> <small>ml</small>
+                                </div>
+                                <p class="hydration-streak-msg" id="hydrationStatusMsg">
+                                    Hydration promotes joint lubrication, digestion, and muscle recovery.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="water-buttons-grid">
+                            <button type="button" class="water-btn" data-water="250">
+                                +250 ml
+                                <small>Standard Glass</small>
+                            </button>
+                            <button type="button" class="water-btn" data-water="500">
+                                +500 ml
+                                <small>Sport Bottle</small>
+                            </button>
+                            <button type="button" class="water-btn" data-water="750">
+                                +750 ml
+                                <small>Large Shaker</small>
+                            </button>
+                            <button type="button" class="water-btn" data-water="1000">
+                                +1,000 ml
+                                <small>1 Liter Jug</small>
+                            </button>
+                        </div>
+
+                        <div class="water-custom-row">
+                            <input type="number" id="customWaterInput" placeholder="Custom ml (e.g. 350)" min="10" max="5000" step="50">
+                            <button type="button" class="btn btn-secondary btn-sm" id="addCustomWaterBtn">+ Add</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="resetWater">Reset</button>
+                        </div>
+
+                        <div class="hydration-tips-box">
+                            <h4>💡 Optimal Hydration Guidelines:</h4>
+                            <ul>
+                                <li>Drink 500ml upon waking to offset overnight respiration dehydration.</li>
+                                <li>Consume 400-600ml 1 hour prior to high-intensity training.</li>
+                                <li>Add a pinch of sea salt or electrolyte powder during prolonged workouts.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Diet Plans -->
+                <div class="card" style="margin-top:20px;">
+                    <div class="diet-header-row">
+                        <div>
+                            <span class="eyebrow">STRUCTURED MEAL BLUEPRINTS</span>
+                            <h3>Science-Backed Diet Frameworks</h3>
+                        </div>
+                        <div class="diet-preference-selector">
+                            <label for="dietPreferenceSelect">Dietary Preference:</label>
+                            <select id="dietPreferenceSelect">
+                                <option value="balanced" selected>Balanced Macros (40C / 30P / 30F)</option>
+                                <option value="highprotein">High-Protein Hypertrophy (35P / 45C / 20F)</option>
+                                <option value="fatloss">Low-Calorie Shred (<1,500 kcal)</option>
+                                <option value="vegetarian">High-Protein Vegetarian Blueprint</option>
+                                <option value="vegan">100% Plant-Based High Energy</option>
+                                <option value="keto">Keto / Low-Carb High-Fat (<35g Net Carbs)</option>
+                            </select>
+                            <button type="button" class="btn btn-primary btn-sm" id="generateDiet">Load Plan</button>
+                        </div>
+                    </div>
+
+                    <div id="dietResult">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 4: EXERCISE GUIDE & FORM ================= -->
+    <main class="page-view" id="page-exercises">
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>BIOMECHANICAL MOVEMENT GUIDE</span>
+                    <h2>Exercise Library with Form Cues & Mistakes</h2>
+                    <p>Master biomechanics with real exercise animated GIFs, proper execution instructions (Do's), and the most frequent mistakes (Don'ts).</p>
+                </div>
+
+                <div class="exercise-filter-toolbar">
+                    <div class="exercise-search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="exerciseSearchInput" placeholder="Search exercises by name, muscle, or category (e.g. Bench Press, Quads, Back)...">
+                        <button type="button" class="clear-search-btn" id="clearSearchBtn" title="Clear Search">✕</button>
+                    </div>
+
+                    <div class="muscle-filter-chips">
+                        <button type="button" class="filter-chip active" data-filter="all">All Muscle Groups</button>
+                        <button type="button" class="filter-chip" data-filter="chest">Chest</button>
+                        <button type="button" class="filter-chip" data-filter="back">Back</button>
+                        <button type="button" class="filter-chip" data-filter="legs">Legs</button>
+                        <button type="button" class="filter-chip" data-filter="shoulders">Shoulders</button>
+                        <button type="button" class="filter-chip" data-filter="arms">Arms</button>
+                        <button type="button" class="filter-chip" data-filter="core">Core & Abs</button>
+                    </div>
+                </div>
+
+                <div class="exercise-guide-grid" id="exerciseGuideGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 5: REVIEWS ================= -->
+    <main class="page-view" id="page-reviews">
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>ATHLETE TESTIMONIALS</span>
+                    <h2>Community Reviews & Athlete Feedback</h2>
+                    <p>Real feedback from athletes following the Fit Guru workout splits, nutrition guidelines, and form cues.</p>
+                </div>
+
+                <div class="reviews-top-layout">
+                    <!-- Overall Score Card -->
+                    <div class="card reviews-score-card">
+                        <div class="score-main">
+                            <div class="score-big" id="overallRatingScore">4.9</div>
+                            <div>
+                                <div class="stars-gold">★★★★★</div>
+                                <div class="score-subtext">Based on <span id="totalReviewsCount">5</span> verified athlete reviews</div>
+                            </div>
+                        </div>
+
+                        <div class="star-bars-container">
+                            <div class="star-bar-row">
+                                <span>5 ★</span>
+                                <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
+                                <span>80%</span>
+                            </div>
+                            <div class="star-bar-row">
+                                <span>4 ★</span>
+                                <div class="bar-track"><div class="bar-fill" style="width: 20%;"></div></div>
+                                <span>20%</span>
+                            </div>
+                            <div class="star-bar-row">
+                                <span>3 ★</span>
+                                <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                                <span>0%</span>
+                            </div>
+                            <div class="star-bar-row">
+                                <span>2 ★</span>
+                                <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                                <span>0%</span>
+                            </div>
+                            <div class="star-bar-row">
+                                <span>1 ★</span>
+                                <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                                <span>0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post a Review Form -->
+                    <div class="card">
+                        <div class="card-title-row">
+                            <h3>Share Your Fitness Transformation</h3>
+                            <span class="badge badge-accent">COMMUNITY FEED</span>
+                        </div>
+
+                        <form id="submitReviewForm">
+                            <div class="form-grid-review">
+                                <div class="form-group">
+                                    <label for="reviewName">Your Name / Handle</label>
+                                    <input type="text" id="reviewName" placeholder="e.g. David Miller" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reviewGoalTag">Your Fitness Focus</label>
+                                    <select id="reviewGoalTag">
+                                        <option value="Muscle Building">Muscle Building & Hypertrophy</option>
+                                        <option value="Weight Loss">Weight Loss & Shred</option>
+                                        <option value="Form Correction">Exercise Form Correction</option>
+                                        <option value="Beginner Journey">Beginner Routine</option>
+                                        <option value="Consistency & Habit">Consistency & Hydration</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:14px;">
+                                <label>Star Rating:</label>
+                                <div class="interactive-star-rating" id="starRatingPicker">
+                                    <button type="button" class="star-picker-btn active" data-val="1">★</button>
+                                    <button type="button" class="star-picker-btn active" data-val="2">★</button>
+                                    <button type="button" class="star-picker-btn active" data-val="3">★</button>
+                                    <button type="button" class="star-picker-btn active" data-val="4">★</button>
+                                    <button type="button" class="star-picker-btn active" data-val="5">★</button>
+                                    <span class="selected-star-text" id="selectedStarText">5 Stars - Outstanding!</span>
+                                    <input type="hidden" id="reviewStarValue" value="5">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label for="reviewComment">Your Feedback / Review Message</label>
+                                <textarea id="reviewComment" rows="3" placeholder="Describe your experience with the weekly splits, GIFs, or tracking features..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                ⭐ Post My Review to Community
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Reviews Filter Bar -->
+                <div class="reviews-filter-row">
+                    <h3 style="font-size:18px; font-weight:800;">Recent Athlete Reviews</h3>
+                    <div class="review-filter-chips" id="reviewFilterChips">
+                        <button type="button" class="filter-chip active" data-filter="all">All Reviews</button>
+                        <button type="button" class="filter-chip" data-filter="5">5 Stars</button>
+                        <button type="button" class="filter-chip" data-filter="4">4 Stars</button>
+                        <button type="button" class="filter-chip" data-filter="muscle">Muscle Building</button>
+                        <button type="button" class="filter-chip" data-filter="loss">Weight Loss</button>
+                    </div>
+                </div>
+
+                <!-- Reviews List Grid -->
+                <div class="reviews-list-grid" id="reviewsListGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 6: ABOUT US & FAQ ================= -->
+    <main class="page-view" id="page-about">
+        <section class="section">
+            <div class="container">
+                <div class="about-hero-card card">
+                    <div class="about-hero-text">
+                        <span class="eyebrow">OUR MISSION</span>
+                        <h3>Democratizing World-Class Athletic Coaching</h3>
+                        <p>
+                            Fit Guru was built to eliminate confusion in health and fitness. By synthesizing peer-reviewed sports science, biomechanical exercise demonstrations, and modern relational database engineering, we empower every trainee with an uncompromising standard of training.
+                        </p>
+                        <p>
+                            Whether you are a beginner stepping into the weight room for the first time or an advanced lifter breaking through plateaus, Fit Guru provides the structure, accountability, and clarity you need.
+                        </p>
+                    </div>
+
+                    <div class="about-hero-badge-box">
+                        <div class="big-stat-circle">
+                            <strong>100%</strong>
+                            <span>Evidence Based</span>
+                        </div>
+                        <div class="big-stat-circle">
+                            <strong>MySQL</strong>
+                            <span>Secure Storage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillars -->
+                <div class="center-heading">
+                    <span class="eyebrow">CORE PHILOSOPHY</span>
+                    <h2>The Four Pillars of Fit Guru</h2>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="card pillar-card">
+                        <div class="pillar-icon">🎯</div>
+                        <h4>Progressive Overload</h4>
+                        <p>Systematically increasing resistance and volume ensures continuous muscular hypertrophy and metabolic adaptation without stalling.</p>
+                    </div>
+                    <div class="card pillar-card">
+                        <div class="pillar-icon">📐</div>
+                        <h4>Biomechanical Form</h4>
+                        <p>Safe movement patterns prevent chronic tendon and joint impingement, allowing lifters to train injury-free for decades.</p>
+                    </div>
+                    <div class="card pillar-card">
+                        <div class="pillar-icon">🥩</div>
+                        <h4>Precision Macronutrients</h4>
+                        <p>Caloric deficits for fat loss or calculated surpluses for clean muscle gain, backed by science-tailored protein distribution.</p>
+                    </div>
+                    <div class="card pillar-card">
+                        <div class="pillar-icon">🧘</div>
+                        <h4>Restorative Recovery</h4>
+                        <p>Muscles rebuild during deep sleep and hydration. Strategic rest days are where the actual physiological growth occurs.</p>
+                    </div>
+                </div>
+
+                <!-- Coaches -->
+                <div class="center-heading">
+                    <span class="eyebrow">ADVISORY BOARD</span>
+                    <h2>Meet the Advisory Coaches</h2>
+                </div>
+
+                <div class="coaches-grid">
+                    <div class="card coach-card">
+                        <div class="coach-avatar">🏋️‍♂️</div>
+                        <h4>Coach Marcus Cole</h4>
+                        <span class="coach-title">Strength & Conditioning CSCS</span>
+                        <p class="coach-bio">Former collegiate athlete specializing in powerlifting periodization and neuromuscular recruitment.</p>
+                    </div>
+                    <div class="card coach-card">
+                        <div class="coach-avatar">🥗</div>
+                        <h4>Dr. Elena Rostova</h4>
+                        <span class="coach-title">Sports Nutritionist, Ph.D.</span>
+                        <p class="coach-bio">Researcher specializing in protein pacing, metabolic rates, and nutrient timing for athletes.</p>
+                    </div>
+                    <div class="card coach-card">
+                        <div class="coach-avatar">🧘‍♀️</div>
+                        <h4>Sarah Jenkins</h4>
+                        <span class="coach-title">Mobility & Rehab Specialist</span>
+                        <p class="coach-bio">Physical therapist focused on spinal neutrality, hip mobility, and shoulder cuff preservation.</p>
+                    </div>
+                    <div class="card coach-card">
+                        <div class="coach-avatar">💻</div>
+                        <h4>Alex Vance</h4>
+                        <span class="coach-title">Lead Systems Architect</span>
+                        <p class="coach-bio">Full-stack database engineer optimizing sports biometrics and relational performance analytics.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="faq-section">
+                    <div class="center-heading">
+                        <span class="eyebrow">COMMON INQUIRIES</span>
+                        <h2>Frequently Asked Questions</h2>
+                    </div>
+
+                    <div class="faq-accordion">
+                        <div class="faq-item open">
+                            <button type="button" class="faq-question">
+                                <span>How do I determine the right weekly workout split for my goals?</span>
+                                <span class="faq-toggle-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Beginners should select the Full-Body split (3x per week) to build movement motor patterns. Intermediates benefit from the Upper/Lower/PPL routine (4-5x per week) for higher volume per muscle group. Advanced lifters require the periodized High-Volume Power split to overcome stubborn adaptation thresholds.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">
+                                <span>How accurate is the Mifflin-St Jeor equation used in Fit Guru?</span>
+                                <span class="faq-toggle-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                The Mifflin-St Jeor formula is widely regarded by sports medicine and dietetics institutions as the most reliable formula for predicting Basal Metabolic Rate (BMR) within 10% of indirect calorimetry measurements.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">
+                                <span>How is data persisted in the MySQL database?</span>
+                                <span class="faq-toggle-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Fit Guru connects to a production MySQL 8.0+ relational schema (`fitguru_db`). Athlete profiles, daily water logs, logged meals, workout completions, and community reviews are stored with foreign key constraints, indexes, and automated recalculation triggers.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">
+                                <span>Can I customize my rest days in the planner?</span>
+                                <span class="faq-toggle-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                Absolutely! Use the "Designated Rest Day" dropdown on the 7-Day Routine Planner or Dashboard to set any day of the week as your primary rest day. The application dynamically adjusts your schedule.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Trainer Form -->
+                <div class="card contact-section" style="margin-top:40px;">
+                    <div class="card-title-row">
+                        <h3>Ask a Coach / Get in Touch</h3>
+                        <span class="badge badge-primary">CONSULTATION</span>
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="contactName">Your Name</label>
+                                <input type="text" id="contactName" placeholder="e.g. John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address</label>
+                                <input type="email" id="contactEmail" placeholder="e.g. john@example.com" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="contactMessage">Your Question or Consultation Request</label>
+                                <textarea id="contactMessage" rows="3" placeholder="Tell us about your fitness background, injuries, or goals..." required></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="submit" class="btn btn-primary full-btn">
+                                    ✉️ Submit Message to Training Team
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 7: SIGN IN / CHOOSE ACCOUNT ================= -->
+    <main class="page-view" id="page-signin">
+        <section class="section">
+            <div class="container signin-container">
+                <div class="card signin-card">
+                    <div class="signin-header">
+                        <div class="logo-icon signin-logo-icon">FG</div>
+                        <h2>Athlete Sign In & Profile Sync</h2>
+                        <p style="color:var(--text-muted); font-size:14px;">
+                            Choose one of the pre-configured athlete accounts below or enter a custom email to access your personal dashboard.
+                        </p>
+                    </div>
+
+                    <span class="auth-section-title">⚡ Instant Demo Athlete Accounts</span>
+                    <div class="account-chooser-grid">
+                        <div class="account-card" data-account-email="alex.fitness@gmail.com" data-account-name="Alex Vance" data-account-goal="muscle" data-account-level="intermediate" data-account-weight="74" data-account-height="178" data-account-age="26" data-account-gender="male">
+                            <div class="account-avatar">AV</div>
+                            <div class="account-info">
+                                <h4>Alex Vance</h4>
+                                <span class="account-email">alex.fitness@gmail.com</span>
+                                <span class="account-tag">Intermediate • Muscle Building • 74 kg</span>
+                            </div>
+                            <span class="account-arrow">&rarr;</span>
+                        </div>
+
+                        <div class="account-card" data-account-email="sarah.athlete@gmail.com" data-account-name="Sarah Jenkins" data-account-goal="lose" data-account-level="beginner" data-account-weight="64" data-account-height="165" data-account-age="28" data-account-gender="female">
+                            <div class="account-avatar" style="background: linear-gradient(135deg, #00b4d8, #0077b6);">SJ</div>
+                            <div class="account-info">
+                                <h4>Sarah Jenkins</h4>
+                                <span class="account-email">sarah.athlete@gmail.com</span>
+                                <span class="account-tag">Beginner • Weight Loss • 64 kg</span>
+                            </div>
+                            <span class="account-arrow">&rarr;</span>
+                        </div>
+
+                        <div class="account-card" data-account-email="marcus.coach@gmail.com" data-account-name="Marcus Cole" data-account-goal="gain" data-account-level="advanced" data-account-weight="85" data-account-height="182" data-account-age="32" data-account-gender="male">
+                            <div class="account-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">MC</div>
+                            <div class="account-info">
+                                <h4>Marcus Cole</h4>
+                                <span class="account-email">marcus.coach@gmail.com</span>
+                                <span class="account-tag">Advanced • Strength & Mass • 85 kg</span>
+                            </div>
+                            <span class="account-arrow">&rarr;</span>
+                        </div>
+                    </div>
+
+                    <div class="auth-divider">
+                        <span>OR SIGN IN WITH CUSTOM EMAIL</span>
+                    </div>
+
+                    <form class="custom-signin-form" id="customSignInForm">
+                        <div class="form-group">
+                            <label for="customEmailInput">Athlete Email Address</label>
+                            <input type="email" id="customEmailInput" placeholder="athlete@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customNameInput">Athlete Display Name (Optional)</label>
+                            <input type="text" id="customNameInput" placeholder="e.g. John Doe">
+                        </div>
+                        <button type="submit" class="btn btn-primary full-btn">
+                            Sign In / Open Dashboard &rarr;
+                        </button>
+                    </form>
+
+                    <div class="signin-footer-note">
+                        <span style="color:var(--text-muted);">
+                            🔒 Data is persisted via Node.js Express REST API to MySQL 8.0+ (`fitguru_db`).
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 8: USER PERSONAL DASHBOARD ================= -->
+    <main class="page-view" id="page-dashboard">
+        <section class="section">
+            <div class="container">
+                <!-- Banner -->
+                <div class="card dashboard-banner-card">
+                    <div class="dashboard-banner-left">
+                        <div class="dashboard-avatar-large" id="dashAvatar">A</div>
+                        <div>
+                            <div class="dash-name-row">
+                                <h2 id="dashUserName">Alex Vance</h2>
+                                <span class="badge badge-primary" id="dashGoalBadge">Muscle Building</span>
+                                <span class="badge badge-accent" id="dashLevelBadge">Intermediate</span>
+                            </div>
+                            <div class="dash-email-text" id="dashUserEmail">alex.fitness@gmail.com</div>
+                            <div class="dash-pills-row">
+                                <span class="dash-pill">Program: <strong id="dashSplitBadge">Upper / Lower / PPL</strong></span>
+                                <span class="dash-pill">Database: <strong>MySQL Connected</strong></span>
+                                <span class="dash-pill">Status: <strong>Active Athlete</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-banner-actions">
+                        <button type="button" class="btn btn-primary btn-sm" data-nav="planner">
+                            📅 Open 7-Day Routine
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm" id="dashSignOutBtn">
+                            Sign Out ✕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Key Metric Tiles -->
+                <div class="dash-metrics-grid">
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-icon">⚖️</div>
+                        <span class="dash-metric-label">CURRENT BODYWEIGHT</span>
+                        <div class="dash-metric-val" id="dashWeight">74.0 <small>kg</small></div>
+                        <span class="dash-metric-sub" id="dashWeightTarget">Healthy range: 58.6 - 78.9 kg</span>
+                    </div>
+
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-icon">📐</div>
+                        <span class="dash-metric-label">BODY MASS INDEX</span>
+                        <div class="dash-metric-val" id="dashBmi">23.4 <small>BMI</small></div>
+                        <span class="dash-metric-sub" id="dashBmiCat">Normal Category</span>
+                    </div>
+
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-icon">🔥</div>
+                        <span class="dash-metric-label">DAILY CALORIE BUDGET</span>
+                        <div class="dash-metric-val" id="dashCalories">2,600 <small>kcal</small></div>
+                        <span class="dash-metric-sub" id="dashBmrTdee">BMR: 1,708 • TDEE: 2,647</span>
+                    </div>
+
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-icon">💧</div>
+                        <span class="dash-metric-label">HYDRATION TARGET</span>
+                        <div class="dash-metric-val" id="dashWater">2,812 <small>ml</small></div>
+                        <span class="dash-metric-sub">Calculated for 74 kg bodyweight</span>
+                    </div>
+                </div>
+
+                <!-- 2-Column Dashboard Content -->
+                <div class="dash-content-grid">
+                    <!-- Left: Details & Weight Log -->
+                    <div class="card">
+                        <div class="card-title-row">
+                            <h3>Biometric & Account Details</h3>
+                            <button type="button" class="btn-text" data-nav="planner">Edit Profile &rarr;</button>
+                        </div>
+
+                        <div class="dash-details-table">
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Email Account</span>
+                                <span class="detail-value highlight-email" id="detailEmail">alex.fitness@gmail.com</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Full Name</span>
+                                <span class="detail-value" id="detailName">Alex Vance</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Age</span>
+                                <span class="detail-value" id="detailAge">26 Years</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Biological Sex</span>
+                                <span class="detail-value" id="detailGender">Male</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Height</span>
+                                <span class="detail-value" id="detailHeight">178 cm</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Weight</span>
+                                <span class="detail-value highlight-val" id="detailWeight">74.0 kg</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Basal Metabolic Rate (BMR)</span>
+                                <span class="detail-value" id="detailBmr">1,708 kcal/day</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Maintenance Burn (TDEE)</span>
+                                <span class="detail-value" id="detailTdee">2,647 kcal/day</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Primary Training Objective</span>
+                                <span class="detail-value" id="detailGoal">Muscle Building (+350 kcal)</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Experience Level</span>
+                                <span class="detail-value" id="detailLevel">Intermediate</span>
+                            </div>
+                            <div class="dash-detail-row">
+                                <span class="detail-label">Weekly Rest Day</span>
+                                <span class="detail-value" id="detailRestDay">Sunday</span>
+                            </div>
+                        </div>
+
+                        <div class="dash-weight-log-box">
+                            <h4>Log Today's Bodyweight (kg)</h4>
+                            <div class="dash-weight-form-inline">
+                                <input type="number" id="dashWeightInput" placeholder="e.g. 74.2" min="30" max="300" step="0.1">
+                                <button type="button" class="btn btn-primary btn-sm" id="dashLogWeightBtn">Save Weight</button>
+                            </div>
+                            <div class="dash-recent-weights" id="dashWeightHistory">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Today's Status & Shortcuts -->
+                    <div class="dash-right-stack">
+                        <!-- Workout Card -->
+                        <div class="card dash-workout-card">
+                            <div class="card-title-row">
+                                <h3>Today's Training Session</h3>
+                                <span class="badge badge-primary" id="dashTodayDayBadge">Monday</span>
+                            </div>
+
+                            <h4 id="dashTodayWorkoutTitle">Push Day: Chest, Shoulders & Triceps</h4>
+                            <p id="dashTodayWorkoutMeta" style="font-size:13px; color:var(--text-muted);">
+                                5 Exercises • ~55 mins • 420-500 kcal
+                            </p>
+
+                            <div class="dash-workout-progress-wrap">
+                                <div class="dash-progress-label-row">
+                                    <span>Exercise Completion</span>
+                                    <span id="dashWorkoutCountText">0 / 5 Completed</span>
+                                </div>
+                                <div class="calorie-bar-wrap" style="margin-bottom:0;">
+                                    <div class="cal-fill" id="dashWorkoutProgressBar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="dash-card-btn-row">
+                                <button type="button" class="btn btn-primary btn-sm" data-nav="planner">
+                                    Complete Exercises in Planner &rarr;
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Nutrition Card -->
+                        <div class="card">
+                            <div class="card-title-row">
+                                <h3>Daily Nutrition Progress</h3>
+                                <button type="button" class="btn-text" data-nav="nutrition">Log Meal &rarr;</button>
+                            </div>
+
+                            <div class="dash-track-item">
+                                <div class="dash-progress-label-row">
+                                    <span>Calories Consumed</span>
+                                    <span><strong id="dashConsumedCal">0</strong> / <span id="dashTargetCal">2,600</span> kcal</span>
+                                </div>
+                                <div class="calorie-bar-wrap" style="margin-bottom:0;">
+                                    <div class="cal-fill" id="dashCalProgressBar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="dash-track-item">
+                                <div class="dash-progress-label-row">
+                                    <span>Hydration Level</span>
+                                    <span><strong id="dashWaterConsumed">0</strong> / <span id="dashWaterGoal">2,812</span> ml</span>
+                                </div>
+                                <div class="calorie-bar-wrap" style="margin-bottom:0;">
+                                    <div class="cal-fill" id="dashWaterProgressBar" style="background: linear-gradient(90deg, #38bdf8, #0284c7); width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Shortcuts -->
+                        <div class="card dash-shortcuts-card">
+                            <h4>Quick System Navigation</h4>
+                            <div class="dash-shortcuts-grid">
+                                <button type="button" class="dash-shortcut-btn" data-nav="planner">
+                                    <span class="shortcut-icon">📅</span>
+                                    <span>Weekly Routine</span>
+                                </button>
+                                <button type="button" class="dash-shortcut-btn" data-nav="nutrition">
+                                    <span class="shortcut-icon">🥗</span>
+                                    <span>Nutrition Log</span>
+                                </button>
+                                <button type="button" class="dash-shortcut-btn" data-nav="exercises">
+                                    <span class="shortcut-icon">🏋️</span>
+                                    <span>Exercise Guide</span>
+                                </button>
+                                <button type="button" class="dash-shortcut-btn" data-nav="reviews">
+                                    <span class="shortcut-icon">⭐</span>
+                                    <span>Community Feed</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#home" class="logo" data-nav="home">
+                    <span class="logo-icon">FG</span>
+                    <span>FIT<strong>GURU</strong></span>
+                </a>
+                <p>
+                    Precision athletic performance engineering with progressive overload routines, biomechanical movement cues, nutrition tracking, and relational MySQL persistence.
+                </p>
+            </div>
+
+            <div class="footer-nav-columns">
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <a href="#home" data-nav="home">Home Page</a>
+                    <a href="#planner" data-nav="planner">7-Day Weekly Routine</a>
+                    <a href="#nutrition" data-nav="nutrition">Nutrition & Water Tracker</a>
+                    <a href="#exercises" data-nav="exercises">Exercise Guide & Form</a>
+                </div>
+                <div class="footer-col">
+                    <h4>System & Community</h4>
+                    <a href="#reviews" data-nav="reviews">Community Reviews</a>
+                    <a href="#about" data-nav="about">About Advisory Coaches</a>
+                    <a href="#signin" data-nav="signin">Sign In & Demo Profiles</a>
+                    <a href="#dashboard" data-nav="dashboard">Athlete Biometrics</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <div>
+                    &copy; 2026 Fit Guru (Fitness Guide). All rights reserved.
+                </div>
+                <div class="attribution-link">
+                    Database: <strong>MySQL 8.0+ Relational Schema</strong> &bull; Backed by Node.js REST API
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

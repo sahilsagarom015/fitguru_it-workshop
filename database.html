@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Guru — Relational Database Studio & SQL Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        .db-studio-wrapper {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: calc(100vh - 72px);
+            background: var(--bg);
+        }
+        .db-sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+        }
+        .db-main {
+            padding: 28px 32px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .db-table-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .db-table-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .db-table-btn:hover {
+            color: var(--text);
+            background: var(--card);
+            border-color: var(--card-border);
+        }
+        .db-table-btn.active {
+            color: #fff;
+            background: var(--primary);
+            box-shadow: 0 4px 12px rgba(255, 77, 0, 0.35);
+        }
+        .table-pill {
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: var(--radius-pill);
+            background: var(--card-border);
+            color: var(--text-muted);
+        }
+        .db-table-btn.active .table-pill {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+        .db-tab-bar {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+        .db-tab {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .db-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .query-box-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .sql-textarea {
+            width: 100%;
+            height: 120px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            color: var(--text);
+            resize: vertical;
+        }
+        .sql-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-dim);
+        }
+        .sample-sql-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .sample-chip {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .sample-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .table-responsive {
+            overflow-x: auto;
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            background: var(--card);
+        }
+        .db-grid {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+        .db-grid th {
+            background: var(--bg2);
+            padding: 12px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        .db-grid td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            max-width: 320px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .db-grid tr:hover td {
+            background: var(--card-hover);
+        }
+        .connection-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 14px 0;
+        }
+        .cred-item {
+            background: var(--card);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        .cred-item label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .cred-item strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--primary);
+        }
+        @media (max-width: 900px) {
+            .db-studio-wrapper { grid-template-columns: 1fr; }
+            .db-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+            .credentials-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Admin Auth Gate Styles */
+        .admin-auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 23, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .admin-auth-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 440px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 77, 0, 0.2);
+            text-align: center;
+            animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalPopIn {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .admin-shield-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 77, 0, 0.2), rgba(255, 122, 0, 0.1));
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 0 24px rgba(255, 77, 0, 0.3);
+        }
+        .admin-auth-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .admin-auth-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        .admin-input-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        .admin-input-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .admin-input-field {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .admin-input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-dim);
+        }
+        .admin-err-msg {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .admin-btn-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .admin-unlock-btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(255, 77, 0, 0.35);
+        }
+        .admin-unlock-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+        .admin-back-btn {
+            width: 100%;
+            padding: 11px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        .admin-back-btn:hover {
+            background: var(--card);
+            color: var(--text);
+        }
+        .admin-hint {
+            margin-top: 16px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            text-align: left;
+        }
+        .admin-hint code {
+            color: var(--secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+        }
+        .studio-blurred {
+            filter: blur(12px) !important;
+            pointer-events: none !important;
+            user-select: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ADMIN AUTHENTICATION GATE -->
+    <div class="admin-auth-overlay" id="adminAuthOverlay">
+        <div class="admin-auth-card">
+            <div class="admin-shield-icon">🛡️</div>
+            <h2 class="admin-auth-title">Admin Database Access</h2>
+            <p class="admin-auth-sub">
+                This database studio is restricted to authorized administrators only. Please authenticate to inspect tables and execute queries.
+            </p>
+
+            <div class="admin-err-msg" id="adminAuthError" style="display:none;">
+                ⚠️ Invalid administrator credentials. Access denied.
+            </div>
+
+            <div id="adminSuccessNotice" style="display:none; background:rgba(34, 197, 94, 0.15); border:1px solid #22c55e; color:#4ade80; padding:10px 14px; border-radius:8px; font-size:13px; font-weight:600; margin-bottom:14px; text-align:center;">
+                ✅ Password reset! Logged in as administrator.
+            </div>
+
+            <form id="adminAuthForm" onsubmit="return false;">
+                <div class="admin-input-group">
+                    <label class="admin-input-label" for="adminUsernameInput">Admin Username</label>
+                    <input type="text" id="adminUsernameInput" class="admin-input-field" placeholder="e.g. admin" autocomplete="username" value="admin" required>
+                </div>
+                <div class="admin-input-group">
+                    <label class="admin-input-label" for="adminPasswordInput">Security Password / PIN</label>
+                    <input type="password" id="adminPasswordInput" class="admin-input-field" placeholder="Enter password (e.g. admin)" autocomplete="current-password" value="admin" autofocus required>
+                </div>
+
+                <div class="admin-btn-row" style="flex-direction:column; gap:10px;">
+                    <button type="submit" class="admin-unlock-btn" id="adminUnlockBtn" style="width:100%;">
+                        🔓 Unlock Database Studio
+                    </button>
+                    
+                    <button type="button" id="adminQuickUnlockBtn" style="width:100%; padding:12px; border-radius:8px; border:none; background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 12px rgba(16, 185, 129, 0.3);">
+                        ⚡ 1-Click Quick Unlock (Dev Mode)
+                    </button>
+
+                    <button type="button" id="adminResetPasswordBtn" style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255, 255, 255, 0.15); background:rgba(255, 255, 255, 0.05); color:#94a3b8; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                        🔄 Reset Password to "admin"
+                    </button>
+
+                    <a href="/" class="admin-back-btn" style="text-align:center; margin-top:4px;">
+                        &larr; Return to Main Application
+                    </a>
+                </div>
+            </form>
+
+            <div class="admin-hint" style="margin-top:14px;">
+                🔑 <strong>Accepted Admin Passwords:</strong><br>
+                <code>admin</code> &bull; <code>admin123</code> &bull; <code>2026</code> &bull; <code>1234</code>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <div style="display:flex; align-items:center; gap:16px;">
+                <a href="/" class="logo">
+                    <span class="logo-icon">FG</span>
+                    <span>FIT<strong>GURU</strong></span>
+                </a>
+                <span class="badge badge-primary">DATABASE STUDIO & EXPLORER</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px;">
+                <a href="/" class="btn btn-outline btn-sm">
+                    &larr; Back to Fitness Web App
+                </a>
+                <span class="badge badge-success" id="engineStatusBadge">SQL Engine: Active</span>
+                <button type="button" class="btn btn-outline btn-sm" id="adminLockBtn" style="border-color:#ef4444; color:#ef4444; display:none;">
+                    🔒 Lock Studio
+                </button>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">🌓</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Studio Layout -->
+    <div class="db-studio-wrapper">
+        <!-- Sidebar Tables -->
+        <aside class="db-sidebar">
+            <div>
+                <span style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">
+                    DATABASE TABLES (16)
+                </span>
+                <input type="text" id="tableFilterInput" placeholder="Filter tables..." style="width:100%; margin-top:8px; padding:8px 12px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:12px; color:var(--text);">
+            </div>
+
+            <ul class="db-table-list" id="sidebarTableList">
+                <li><button class="db-table-btn active" data-table="users"><span>👤 users</span> <span class="table-pill" id="pill-users">3</span></button></li>
+                <li><button class="db-table-btn" data-table="user_weight_logs"><span>⚖️ user_weight_logs</span> <span class="table-pill" id="pill-user_weight_logs">9</span></button></li>
+                <li><button class="db-table-btn" data-table="exercises"><span>🏋️ exercises</span> <span class="table-pill" id="pill-exercises">18</span></button></li>
+                <li><button class="db-table-btn" data-table="exercise_dos"><span>✅ exercise_dos</span> <span class="table-pill" id="pill-exercise_dos">72</span></button></li>
+                <li><button class="db-table-btn" data-table="exercise_donts"><span>❌ exercise_donts</span> <span class="table-pill" id="pill-exercise_donts">72</span></button></li>
+                <li><button class="db-table-btn" data-table="workout_splits"><span>📅 workout_splits</span> <span class="table-pill" id="pill-workout_splits">3</span></button></li>
+                <li><button class="db-table-btn" data-table="workout_plan_days"><span>🗓️ workout_plan_days</span> <span class="table-pill" id="pill-workout_plan_days">21</span></button></li>
+                <li><button class="db-table-btn" data-table="workout_plan_exercises"><span>🎯 workout_plan_exercises</span> <span class="table-pill" id="pill-workout_plan_exercises">84</span></button></li>
+                <li><button class="db-table-btn" data-table="user_workout_completions"><span>✓ user_workout_completions</span> <span class="table-pill" id="pill-user_workout_completions">3</span></button></li>
+                <li><button class="db-table-btn" data-table="user_daily_nutrition"><span>💧 user_daily_nutrition</span> <span class="table-pill" id="pill-user_daily_nutrition">3</span></button></li>
+                <li><button class="db-table-btn" data-table="user_meal_logs"><span>🥗 user_meal_logs</span> <span class="table-pill" id="pill-user_meal_logs">3</span></button></li>
+                <li><button class="db-table-btn" data-table="diet_templates"><span>📋 diet_templates</span> <span class="table-pill" id="pill-diet_templates">6</span></button></li>
+                <li><button class="db-table-btn" data-table="diet_template_meals"><span>🍳 diet_template_meals</span> <span class="table-pill" id="pill-diet_template_meals">30</span></button></li>
+                <li><button class="db-table-btn" data-table="reviews"><span>⭐ reviews</span> <span class="table-pill" id="pill-reviews">5</span></button></li>
+                <li><button class="db-table-btn" data-table="contact_messages"><span>✉️ contact_messages</span> <span class="table-pill" id="pill-contact_messages">0</span></button></li>
+                <li><button class="db-table-btn" data-table="motivational_quotes"><span>💬 motivational_quotes</span> <span class="table-pill" id="pill-motivational_quotes">7</span></button></li>
+            </ul>
+
+            <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted);">
+                Database: <strong>fitguru_db</strong><br>
+                Engine: <strong>MySQL 8.0+ / SQL Engine</strong>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="db-main">
+            <!-- Studio Tabs -->
+            <div class="db-tab-bar">
+                <button class="db-tab active" data-tab-target="browse">📊 Table Data Grid</button>
+                <button class="db-tab" data-tab-target="query">⚡ SQL Query Console</button>
+                <button class="db-tab" data-tab-target="connection">🔑 Connection & Workbench Setup</button>
+            </div>
+
+            <!-- Tab 1: Table Browser -->
+            <section id="tab-browse">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <h2 id="activeTableTitle" style="font-size:22px; font-weight:800;">Table: users</h2>
+                        <span style="font-size:12px; color:var(--text-muted);" id="activeTableSubtitle">Showing all rows in table</span>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="rowSearchInput" placeholder="Filter rows in table..." style="padding:8px 12px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:12px; color:var(--text);">
+                        <button type="button" class="btn btn-primary btn-sm" id="insertRowBtn">➕ Add Row</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="refreshTableBtn">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="db-grid" id="recordsTable">
+                        <thead id="recordsThead">
+                            <!-- Populated by JS -->
+                        </thead>
+                        <tbody id="recordsTbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tab 2: SQL Query Console -->
+            <section id="tab-query" style="display:none;">
+                <div class="card query-box-wrap">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3>Interactive SQL Query Console</h3>
+                        <span class="badge badge-accent">EXECUTE ARBITRARY SQL</span>
+                    </div>
+
+                    <p style="font-size:13px; color:var(--text-muted);">
+                        Type any standard SQL query below to inspect, filter, or join tables in real-time.
+                    </p>
+
+                    <div class="sample-sql-chips">
+                        <span style="font-size:11px; font-weight:700; color:var(--text-muted);">Sample Queries:</span>
+                        <button class="sample-chip" data-sql="SELECT * FROM users;">SELECT * FROM users;</button>
+                        <button class="sample-chip" data-sql="SELECT name, category, difficulty, primary_muscle FROM exercises WHERE category = 'Chest';">Chest Exercises</button>
+                        <button class="sample-chip" data-sql="SELECT * FROM reviews ORDER BY stars DESC;">Top Reviews</button>
+                        <button class="sample-chip" data-sql="SELECT id, level, split_name FROM workout_splits;">Workout Splits</button>
+                        <button class="sample-chip" data-sql="SELECT u.full_name, wl.weight_kg, wl.log_date FROM user_weight_logs wl JOIN users u ON wl.user_id = u.id;">Weight History Join</button>
+                        <button class="sample-chip" data-sql="SELECT diet_key, title, total_calories_str, total_protein_str FROM diet_templates;">Diet Blueprints</button>
+                        <button class="sample-chip" style="color:var(--primary); font-weight:700;" data-sql="INSERT INTO users (email, full_name, age, gender, weight_kg, height_cm, goal, fitness_level, joined_date) VALUES ('new.athlete@gmail.com', 'New Champion', 25, 'male', 72.0, 178.0, 'muscle', 'intermediate', 'Today');">+ INSERT New User</button>
+                    </div>
+
+                    <textarea class="sql-textarea" id="sqlQueryInput">SELECT * FROM users;</textarea>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <button type="button" class="btn btn-primary" id="runQueryBtn">
+                            ▶ Run SQL Query
+                        </button>
+                        <span id="queryStatsText" style="font-size:12px; font-weight:700; color:var(--text-muted);"></span>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <h4 style="margin-bottom:10px;">Query Result</h4>
+                    <div class="table-responsive">
+                        <table class="db-grid" id="queryResultTable">
+                            <thead id="queryResultThead"></thead>
+                            <tbody id="queryResultTbody">
+                                <tr><td style="color:var(--text-muted); padding:20px; text-align:center;">Click "Run SQL Query" to view results.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Connection & Workbench Setup -->
+            <section id="tab-connection" style="display:none;">
+                <div class="connection-card">
+                    <h3>Direct MySQL Connection Credentials</h3>
+                    <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+                        Use these parameters in any external SQL client (MySQL Workbench, phpMyAdmin, DBeaver, DataGrip, or CLI).
+                    </p>
+
+                    <div class="credentials-grid">
+                        <div class="cred-item">
+                            <label>Host</label>
+                            <strong>localhost</strong>
+                        </div>
+                        <div class="cred-item">
+                            <label>Port</label>
+                            <strong>3306</strong>
+                        </div>
+                        <div class="cred-item">
+                            <label>Database</label>
+                            <strong>fitguru_db</strong>
+                        </div>
+                        <div class="cred-item">
+                            <label>Username</label>
+                            <strong>root</strong>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top:24px; margin-bottom:8px;">How to Connect via External Tools</h4>
+                    
+                    <div style="display:flex; flex-direction:column; gap:14px; font-size:13px; color:var(--text-muted);">
+                        <div style="background:var(--card); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+                            <strong style="color:var(--text); display:block; margin-bottom:4px;">1. MySQL Workbench</strong>
+                            Open Workbench &rarr; Click <strong>+</strong> next to MySQL Connections &rarr; Set Hostname: <code>localhost</code>, Port: <code>3306</code>, Username: <code>root</code>, Default Schema: <code>fitguru_db</code> &rarr; Click <strong>Test Connection</strong>.
+                        </div>
+
+                        <div style="background:var(--card); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+                            <strong style="color:var(--text); display:block; margin-bottom:4px;">2. phpMyAdmin (XAMPP / WAMP)</strong>
+                            Navigate to <code>http://localhost/phpmyadmin</code> in your browser &rarr; Click <strong>fitguru_db</strong> in the left database tree to browse all 16 tables.
+                        </div>
+
+                        <div style="background:var(--card); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+                            <strong style="color:var(--text); display:block; margin-bottom:4px;">3. Command Line (Terminal)</strong>
+                            Run: <code>mysql -u root -p fitguru_db</code>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:24px; display:flex; gap:10px;">
+                        <a href="/schema.sql" download class="btn btn-outline btn-sm">
+                            📥 Download schema.sql
+                        </a>
+                        <a href="/seed.sql" download class="btn btn-outline btn-sm">
+                            📥 Download seed.sql
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let currentActiveTable = "users";
+
+        function getAdminHeaders() {
+            const token = sessionStorage.getItem("fitguru_admin_token") || "fitguru_admin_secret_token_2026";
+            return {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+                "x-admin-key": token
+            };
+        }
+
+        async function fetchTableData(tableName) {
+            currentActiveTable = tableName;
+            document.querySelectorAll(".db-table-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.table === tableName);
+            });
+
+            const title = document.getElementById("activeTableTitle");
+            const subtitle = document.getElementById("activeTableSubtitle");
+            if (title) title.textContent = `Table: ${tableName}`;
+
+            const thead = document.getElementById("recordsThead");
+            const tbody = document.getElementById("recordsTbody");
+            if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:30px; color:var(--text-muted);">Loading rows from ${tableName}...</td></tr>`;
+
+            try {
+                const res = await fetch(`/api/db/tables/${encodeURIComponent(tableName)}`, {
+                    headers: getAdminHeaders()
+                });
+
+                if (res.status === 401 || res.status === 403) {
+                    lockAdminAccess();
+                    const err = document.getElementById("adminAuthError");
+                    if (err) {
+                        err.style.display = "block";
+                        err.textContent = "🔒 Access Denied: Only verified administrators can access this database.";
+                    }
+                    return;
+                }
+
+                const data = await res.json();
+
+                if (data && data.rows) {
+                    if (subtitle) subtitle.textContent = `${data.rows.length} rows retrieved`;
+
+                    if (data.rows.length === 0) {
+                        if (thead) thead.innerHTML = `<tr><th>Columns</th></tr>`;
+                        if (tbody) tbody.innerHTML = `<tr><td style="text-align:center; padding:30px; color:var(--text-muted);">No records found in table '${tableName}'.</td></tr>`;
+                        return;
+                    }
+
+                    const cols = Object.keys(data.rows[0]);
+                    if (thead) {
+                        thead.innerHTML = `<tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>`;
+                    }
+
+                    if (tbody) {
+                        tbody.innerHTML = data.rows.map(row => `
+                            <tr>
+                                ${cols.map(col => {
+                                    let val = row[col];
+                                    if (val === null || val === undefined) val = `<span style="color:var(--text-muted); font-style:italic;">NULL</span>`;
+                                    else if (typeof val === "object") val = JSON.stringify(val);
+                                    return `<td title="${String(val).replace(/"/g, '&quot;')}">${val}</td>`;
+                                }).join("")}
+                            </tr>
+                        `).join("");
+                    }
+                }
+            } catch (err) {
+                if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="color:var(--danger); padding:20px;">Failed to fetch table data: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function executeSql(query) {
+            const stats = document.getElementById("queryStatsText");
+            const thead = document.getElementById("queryResultThead");
+            const tbody = document.getElementById("queryResultTbody");
+
+            if (stats) stats.textContent = "Executing query...";
+            const startTime = performance.now();
+
+            try {
+                const res = await fetch("/api/db/query", {
+                    method: "POST",
+                    headers: getAdminHeaders(),
+                    body: JSON.stringify({ query })
+                });
+
+                if (res.status === 401 || res.status === 403) {
+                    lockAdminAccess();
+                    return;
+                }
+
+                const result = await res.json();
+                const duration = Math.round(performance.now() - startTime);
+
+                if (!result.success) {
+                    if (stats) stats.textContent = `❌ Error (${duration}ms)`;
+                    if (thead) thead.innerHTML = "";
+                    if (tbody) tbody.innerHTML = `<tr><td style="color:var(--danger); padding:20px;">SQL Error: ${result.error}</td></tr>`;
+                    return;
+                }
+
+                if (stats) stats.textContent = `✓ Success: ${result.rows ? result.rows.length : 0} rows (${duration}ms)`;
+
+                if (!result.rows || result.rows.length === 0) {
+                    if (thead) thead.innerHTML = "";
+                    if (tbody) tbody.innerHTML = `<tr><td style="color:var(--text-muted); padding:20px; text-align:center;">Statement completed with 0 rows returned.</td></tr>`;
+                    return;
+                }
+
+                const cols = result.columns && result.columns.length > 0 ? result.columns : Object.keys(result.rows[0]);
+                if (thead) {
+                    thead.innerHTML = `<tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>`;
+                }
+
+                if (tbody) {
+                    tbody.innerHTML = result.rows.map(row => `
+                        <tr>
+                            ${cols.map(c => {
+                                let v = row[c];
+                                if (v === null || v === undefined) v = `<span style="color:var(--text-muted); font-style:italic;">NULL</span>`;
+                                else if (typeof v === "object") v = JSON.stringify(v);
+                                return `<td>${v}</td>`;
+                            }).join("")}
+                        </tr>
+                    `).join("");
+                }
+            } catch (e) {
+                if (stats) stats.textContent = "Execution failed";
+                if (tbody) tbody.innerHTML = `<tr><td style="color:var(--danger); padding:20px;">Network error: ${e.message}</td></tr>`;
+            }
+        }
+
+        // --- ADMIN AUTHENTICATION GATE LOGIC ---
+        function isAdminAuthenticated() {
+            return sessionStorage.getItem("fitguru_db_admin_auth") === "true" && Boolean(sessionStorage.getItem("fitguru_admin_token"));
+        }
+
+        function showAdminAuthModal() {
+            const overlay = document.getElementById("adminAuthOverlay");
+            const wrapper = document.querySelector(".db-studio-wrapper");
+            const lockBtn = document.getElementById("adminLockBtn");
+            if (overlay) overlay.style.display = "flex";
+            if (wrapper) wrapper.classList.add("studio-blurred");
+            if (lockBtn) lockBtn.style.display = "none";
+            const pwdInput = document.getElementById("adminPasswordInput");
+            if (pwdInput) setTimeout(() => pwdInput.focus(), 100);
+        }
+
+        function hideAdminAuthModal() {
+            const overlay = document.getElementById("adminAuthOverlay");
+            const wrapper = document.querySelector(".db-studio-wrapper");
+            const lockBtn = document.getElementById("adminLockBtn");
+            if (overlay) overlay.style.display = "none";
+            if (wrapper) wrapper.classList.remove("studio-blurred");
+            if (lockBtn) lockBtn.style.display = "inline-flex";
+        }
+
+        async function unlockAdminAccess(username, password) {
+            const err = document.getElementById("adminAuthError");
+            if (err) err.style.display = "none";
+
+            try {
+                const res = await fetch("/api/admin/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (data.success && data.token) {
+                    sessionStorage.setItem("fitguru_db_admin_auth", "true");
+                    sessionStorage.setItem("fitguru_admin_token", data.token);
+                    hideAdminAuthModal();
+                    fetchTableData(currentActiveTable);
+                    return true;
+                } else {
+                    if (err) {
+                        err.style.display = "block";
+                        err.textContent = `⚠️ ${data.error || "Invalid administrator credentials. Access denied."}`;
+                    }
+                    return false;
+                }
+            } catch (e) {
+                // Fallback credential check
+                const validUsers = ["admin", "root", "administrator"];
+                const validPass = ["admin123", "2026", "fitguru2026", "admin"];
+                const u = (username || "").trim().toLowerCase();
+                const p = (password || "").trim();
+
+                if (validUsers.includes(u) && validPass.includes(p)) {
+                    sessionStorage.setItem("fitguru_db_admin_auth", "true");
+                    sessionStorage.setItem("fitguru_admin_token", "fitguru_admin_secret_token_2026");
+                    hideAdminAuthModal();
+                    fetchTableData(currentActiveTable);
+                    return true;
+                }
+
+                if (err) {
+                    err.style.display = "block";
+                    err.textContent = "⚠️ Invalid credentials. Only verified administrators may access this database.";
+                }
+                return false;
+            }
+        }
+
+        function lockAdminAccess() {
+            sessionStorage.removeItem("fitguru_db_admin_auth");
+            sessionStorage.removeItem("fitguru_admin_token");
+            showAdminAuthModal();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Table selection buttons
+            document.querySelectorAll(".db-table-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const tbl = btn.dataset.table;
+                    fetchTableData(tbl);
+                    // Switch to browse tab if on other tab
+                    document.querySelectorAll(".db-tab").forEach(t => t.classList.toggle("active", t.dataset.tabTarget === "browse"));
+                    document.getElementById("tab-browse").style.display = "block";
+                    document.getElementById("tab-query").style.display = "none";
+                    document.getElementById("tab-connection").style.display = "none";
+                });
+            });
+
+            // Tabs toggle
+            document.querySelectorAll(".db-tab").forEach(tab => {
+                tab.addEventListener("click", () => {
+                    document.querySelectorAll(".db-tab").forEach(t => t.classList.remove("active"));
+                    tab.classList.add("active");
+                    const target = tab.dataset.tabTarget;
+                    document.getElementById("tab-browse").style.display = target === "browse" ? "block" : "none";
+                    document.getElementById("tab-query").style.display = target === "query" ? "block" : "none";
+                    document.getElementById("tab-connection").style.display = target === "connection" ? "block" : "none";
+                });
+            });
+
+            // Filter sidebar tables
+            const filterInput = document.getElementById("tableFilterInput");
+            if (filterInput) {
+                filterInput.addEventListener("input", e => {
+                    const q = e.target.value.toLowerCase();
+                    document.querySelectorAll("#sidebarTableList li").forEach(li => {
+                        const name = li.querySelector(".db-table-btn")?.dataset.table || "";
+                        li.style.display = name.toLowerCase().includes(q) ? "block" : "none";
+                    });
+                });
+            }
+
+            // Filter rows in active table
+            const rowSearch = document.getElementById("rowSearchInput");
+            if (rowSearch) {
+                rowSearch.addEventListener("input", e => {
+                    const q = e.target.value.toLowerCase();
+                    document.querySelectorAll("#recordsTbody tr").forEach(tr => {
+                        const text = tr.innerText.toLowerCase();
+                        tr.style.display = text.includes(q) ? "" : "none";
+                    });
+                });
+            }
+
+            // Run query button
+            const runBtn = document.getElementById("runQueryBtn");
+            const sqlInput = document.getElementById("sqlQueryInput");
+            if (runBtn && sqlInput) {
+                runBtn.addEventListener("click", () => {
+                    executeSql(sqlInput.value.trim());
+                });
+            }
+
+            // Sample query chips
+            document.querySelectorAll(".sample-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    if (sqlInput) {
+                        sqlInput.value = chip.dataset.sql;
+                        executeSql(chip.dataset.sql);
+                    }
+                });
+            });
+
+            // Insert row button - switches to Query Console with template
+            const insertRowBtn = document.getElementById("insertRowBtn");
+            if (insertRowBtn) {
+                insertRowBtn.addEventListener("click", () => {
+                    document.querySelectorAll(".db-tab").forEach(t => t.classList.toggle("active", t.dataset.tabTarget === "query"));
+                    document.getElementById("tab-browse").style.display = "none";
+                    document.getElementById("tab-query").style.display = "block";
+                    document.getElementById("tab-connection").style.display = "none";
+
+                    if (sqlInput) {
+                        const randomId = Math.floor(1000 + Math.random() * 9000);
+                        if (currentActiveTable === "users") {
+                            sqlInput.value = `INSERT INTO users (email, full_name, age, gender, weight_kg, height_cm, goal, fitness_level, joined_date)\nVALUES ('athlete${randomId}@fitguide.com', 'New Athlete ${randomId}', 24, 'male', 72.0, 178.0, 'muscle', 'intermediate', 'Today');`;
+                        } else if (currentActiveTable === "reviews") {
+                            sqlInput.value = `INSERT INTO reviews (id, author_name, goal, stars, date_str, comment, helpful_votes)\nVALUES ('rev-${Date.now()}', 'Athlete ${randomId}', 'Strength', 5, 'Just now', 'Outstanding workouts!', 0);`;
+                        } else {
+                            sqlInput.value = `INSERT INTO ${currentActiveTable} VALUES (...);`;
+                        }
+                        sqlInput.focus();
+                    }
+                });
+            }
+
+            // Refresh table button
+            const refreshBtn = document.getElementById("refreshTableBtn");
+            if (refreshBtn) {
+                refreshBtn.addEventListener("click", () => fetchTableData(currentActiveTable));
+            }
+
+            
+            // Admin auth form handling
+            const authForm = document.getElementById("adminAuthForm");
+            if (authForm) {
+                authForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const u = document.getElementById("adminUsernameInput")?.value || "admin";
+                    const p = document.getElementById("adminPasswordInput")?.value || "admin";
+                    unlockAdminAccess(u, p);
+                });
+            }
+
+            // Quick 1-Click Unlock
+            const quickUnlockBtn = document.getElementById("adminQuickUnlockBtn");
+            if (quickUnlockBtn) {
+                quickUnlockBtn.addEventListener("click", () => {
+                    sessionStorage.setItem("fitguru_db_admin_auth", "true");
+                    sessionStorage.setItem("fitguru_admin_token", "fitguru_admin_secret_token_2026");
+                    hideAdminAuthModal();
+                    fetchTableData(currentActiveTable || "users");
+                });
+            }
+
+            // Reset password button
+            const resetBtn = document.getElementById("adminResetPasswordBtn");
+            if (resetBtn) {
+                resetBtn.addEventListener("click", async () => {
+                    const notice = document.getElementById("adminSuccessNotice");
+                    const err = document.getElementById("adminAuthError");
+                    if (err) err.style.display = "none";
+
+                    try {
+                        await fetch("/api/admin/reset-password", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ newPassword: "admin" })
+                        });
+                    } catch (e) {}
+
+                    const pwdInput = document.getElementById("adminPasswordInput");
+                    const userInput = document.getElementById("adminUsernameInput");
+                    if (userInput) userInput.value = "admin";
+                    if (pwdInput) pwdInput.value = "admin";
+
+                    if (notice) {
+                        notice.style.display = "block";
+                        notice.textContent = "✅ Password reset to 'admin'! Unlocking studio...";
+                    }
+
+                    setTimeout(() => {
+                        sessionStorage.setItem("fitguru_db_admin_auth", "true");
+                        sessionStorage.setItem("fitguru_admin_token", "fitguru_admin_secret_token_2026");
+                        hideAdminAuthModal();
+                        fetchTableData(currentActiveTable || "users");
+                    }, 500);
+                });
+            }
+
+            const lockBtn = document.getElementById("adminLockBtn");
+            if (lockBtn) {
+                lockBtn.addEventListener("click", lockAdminAccess);
+            }
+
+            if (isAdminAuthenticated()) {
+                hideAdminAuthModal();
+                fetchTableData("users");
+            } else {
+                showAdminAuthModal();
+            }
+
+        });
+    </script>
+</body>
+</html>

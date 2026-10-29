@@ -1,0 +1,28 @@
+{
+  "name": "fitness-guide-backend",
+  "version": "1.0.0",
+  "description": "Fitness Guide (Fit Guru) full-stack web application with MySQL 8.0+ database, REST API, authentication, weekly planner, nutrition tracking, exercise library, and reviews.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node init-db.js"
+  },
+  "keywords": [
+    "fitness",
+    "mysql",
+    "workout-planner",
+    "nutrition-tracker",
+    "exercise-guide",
+    "express"
+  ],
+  "author": "Shivam",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0",
+    "sql.js": "^1.14.2"
+  }
+}
